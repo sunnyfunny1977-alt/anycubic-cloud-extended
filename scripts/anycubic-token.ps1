@@ -53,7 +53,12 @@ $hits = foreach ($log in $logs) {
     }
 }
 
-$hit = $hits | Sort-Object Time | Select-Object -Last 1
+# Sorted by line as well, because Windows PowerShell's Sort-Object is not
+# stable and every hit in one file carries that file's timestamp: the lines
+# the token appears in have none of their own. Without the tie-break, a log
+# holding two different tokens -- a second sign-in writing into the same file
+# -- would hand out whichever one the sort happened to put last.
+$hit = $hits | Sort-Object Time, Line | Select-Object -Last 1
 
 if (-not $hit) {
     throw "Kein Token gefunden - im Slicer einmal abmelden und wieder anmelden, dann erneut ausfuehren."
