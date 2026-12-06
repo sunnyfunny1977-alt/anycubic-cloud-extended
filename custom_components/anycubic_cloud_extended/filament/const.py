@@ -38,6 +38,7 @@ DEFAULT_MATERIALS: Final = (
     {"name": "PLA+", "nozzle_temp": 215, "bed_temp": 60, "density": 1.24},
     {"name": "Silk PLA", "nozzle_temp": 215, "bed_temp": 60, "density": 1.24},
     {"name": "Wood PLA", "nozzle_temp": 205, "bed_temp": 55, "density": 1.28},
+    {"name": "PLA-CF", "nozzle_temp": 220, "bed_temp": 60, "density": 1.24},
     {"name": "PETG", "nozzle_temp": 240, "bed_temp": 80, "density": 1.27},
     {"name": "ABS", "nozzle_temp": 250, "bed_temp": 100, "density": 1.04},
     {"name": "ASA", "nozzle_temp": 255, "bed_temp": 100, "density": 1.07},

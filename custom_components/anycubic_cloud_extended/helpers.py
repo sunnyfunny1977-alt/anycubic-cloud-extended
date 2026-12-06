@@ -70,6 +70,7 @@ FILAMENT_DENSITY_G_CM3: dict[str, float] = {
     "PC": 1.20,
     "HIPS": 1.04,
     "PACF": 1.20,
+    "PLACF": 1.24,
 }
 
 

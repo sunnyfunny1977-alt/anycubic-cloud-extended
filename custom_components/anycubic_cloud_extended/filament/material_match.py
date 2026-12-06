@@ -35,6 +35,9 @@ CANONICAL: dict[str, str] = {
     "SILKPLA": "PLA",
     "WOODPLA": "PLA",
     "MATTEPLA": "PLA",
+    "PLACF": "PLACF",
+    "CFPLA": "PLACF",
+    "PLACARBON": "PLACF",
     "PETG": "PETG",
     "PETGCF": "PETG",
     "ABS": "ABS",
@@ -76,9 +79,14 @@ MODIFIERS: frozenset[str] = frozenset(
 
 # A canonical token that is a specialised variant of a broader family. Used
 # for the weakest match rank, so PA-CF in the printer still offers the plain
-# "PA / Nylon" rolls from the cupboard.
+# "PA / Nylon" rolls from the cupboard, and PLA-CF still offers plain PLA.
+#
+# Carbon-filled plastics are deliberately not folded into their base token:
+# they want a hardened nozzle and are not freely interchangeable, so a
+# PLA-CF slot should offer PLA-CF first and plain PLA only as a fallback.
 FAMILY: dict[str, str] = {
     "PACF": "PA",
+    "PLACF": "PLA",
 }
 
 MATCH_EXPLICIT = 3

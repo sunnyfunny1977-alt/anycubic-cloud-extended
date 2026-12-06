@@ -165,6 +165,11 @@ konkreten Rolle aus dem Bestand:
 
 - Die Liste ist auf das gefiltert, was tatsächlich im Slot steckt. Meldet der
   ACE `PLA`, erscheinen `PLA`, `PLA+`, `Silk PLA` und `Wood PLA` — kein PETG.
+- **Carbonfaser-Varianten zaehlen als eigenes Material.** `PLA-CF` und `PA-CF`
+  wollen eine gehaertete Duese und sind nicht frei gegen ihr Grundmaterial
+  austauschbar. Ein `PLA-CF`-Slot bietet deshalb zuerst `PLA-CF` und normales
+  PLA nur als Rueckfallebene — und umgekehrt. `PETG-CF` faellt dagegen mit
+  `PETG` zusammen, wie bisher.
   Sortiert wird nach Namen; Umlaute stehen bei ihrem Grundbuchstaben, `Öko`
   also unter O und nicht hinter Z.
 - Bleibt nach dem Filtern nichts übrig, bietet der Dialog **Trotzdem alle

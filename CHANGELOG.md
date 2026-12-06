@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Added
+
+- **PLA-CF.** The inventory did not know it, so a slot reporting it found
+  nothing to offer. It is seeded as a material and gets its own token in
+  the matcher rather than folding into PLA: carbon-filled PLA wants a
+  hardened nozzle and is not freely interchangeable with the plain kind.
+  A PLA-CF slot offers PLA-CF first and plain PLA only as a fallback,
+  which is how PA-CF has always related to PA. `PLA-CF`, `PLA_CF`,
+  `PLA CF`, `PLACF` and `CF-PLA` all reach it.
+  - The seed runs on first setup only, so an existing cupboard does not
+    gain the material by itself; add it once in the admin area.
+
 ### Fixed
 
 - **ACE temperature and humidity could stand still for hours.** The cloud

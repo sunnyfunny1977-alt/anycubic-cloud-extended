@@ -116,7 +116,7 @@ FAKE.clear()
 hass2 = ha_stubs.HomeAssistant()
 store2 = FilamentStore(hass2)
 run(store2.async_load())
-check("defaults seeded", len(store2.materials) == 10, len(store2.materials))
+check("defaults seeded", len(store2.materials) == 11, len(store2.materials))
 check("not flagged as imported", store2.imported_from_legacy is False)
 check("assignments present", store2.assignments == [])
 
@@ -133,6 +133,27 @@ check("PETG does not match PLA", pla_ranked["PETG"] == 0)
 petg_ranked = {m["name"]: material_matches("PETG", m) for m in store.materials}
 check("PETG matches PETG", petg_ranked["PETG"] == 2)
 check("PLA does not match PETG", petg_ranked["PLA"] == 0)
+
+# Carbon-filled PLA is its own plastic: it wants a hardened nozzle, so a
+# PLA-CF slot must not simply be treated as PLA. It gets its own token and
+# plain PLA only as the weakest fallback, exactly as PA-CF relates to PA.
+# store2 is the freshly seeded one; store came from the legacy import and
+# holds only the three materials that file carried.
+check("PLA-CF is seeded", "PLA-CF" in [m["name"] for m in store2.materials])
+
+cf_ranked = {m["name"]: material_matches("PLA-CF", m) for m in store2.materials}
+check("PLA-CF slot matches PLA-CF best", cf_ranked["PLA-CF"] == 2, cf_ranked["PLA-CF"])
+check("and plain PLA only as fallback", cf_ranked["PLA"] == 1, cf_ranked["PLA"])
+check("PETG stays out of a PLA-CF slot", cf_ranked["PETG"] == 0)
+
+seeded_pla = {m["name"]: material_matches("PLA", m) for m in store2.materials}
+check("a plain PLA slot still prefers plain PLA", seeded_pla["PLA"] == 2)
+check("and offers PLA-CF as fallback", seeded_pla["PLA-CF"] == 1, seeded_pla["PLA-CF"])
+
+# The ACE spells it differently depending on firmware and slicer.
+for spelling in ("PLA-CF", "PLA_CF", "PLA CF", "PLACF", "CF-PLA"):
+    rank = material_matches(spelling, {"name": "PLA-CF"})
+    check("spelling " + spelling + " reaches PLA-CF", rank == 2, rank)
 
 # --------------------------------------------------------------------------
 print("\n3. Bind the red PLA roll to printer 42, box 0, slot 1")
